@@ -1006,6 +1006,16 @@
 a{color:var(--p3-cyan-bright)}
 @media(max-width:700px){.top-right-party,.top-left-wallet,.bottom-right-command{display:none}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+#music,#views{background:none!important;border:0!important;clip-path:none!important;box-shadow:none!important;padding:0!important;left:20px!important;
+  font:italic 900 34px/1 "Montserrat","Arial Black",sans-serif!important;letter-spacing:-.05em!important;text-transform:uppercase;white-space:nowrap;
+  color:#6ff0ff!important;text-shadow:3px 3px 0 #0047ab;transform-origin:left bottom;transition:color .15s,transform .15s}
+#views{bottom:52px!important;color:#35c8ff!important;transform:rotate(-10deg)}
+#music{bottom:18px!important;cursor:pointer;transform:rotate(-5deg)}
+#music:hover{color:#fff!important;transform:rotate(-5deg) translateX(8px)}
+@media(max-width:700px){#music,#views{font-size:24px!important}#views{bottom:42px!important}}
+</style>
 </head>
 <body class="">
   
@@ -1187,6 +1197,74 @@ document.addEventListener("keydown",e=>{
   const f=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Chicago",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
   const tick=()=>el.textContent=f.format(new Date())+" // THE DARK HOUR";
   tick(); setInterval(tick,1000);
+})();
+</script>
+<div id="views" hidden style="position:fixed;left:16px;bottom:64px;z-index:40;background:#fff;color:#03112b;padding:4px 12px;font-weight:700;font-size:14px"></div>
+<script data-goatcounter="https://wishingenvy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+fetch("https://wishingenvy.goatcounter.com/counter/TOTAL.json")
+  .then(r=>r.ok?r.json():Promise.reject())
+  .then(d=>{const v=document.getElementById("views");v.textContent="Views: "+d.count;v.hidden=false;})
+  .catch(()=>{});
+</script>
+<style>
+#lang{position:fixed;left:20px;bottom:90px;z-index:40;background:none;border:0;padding:0;cursor:pointer;transform:rotate(-14deg);transform-origin:left bottom;
+  font:italic 900 34px/1 "Montserrat","Arial Black",sans-serif;letter-spacing:-.05em;color:#a6f2ff;text-shadow:3px 3px 0 #0047ab}
+#lang:hover{color:#fff}
+@media(max-width:700px){#lang{font-size:24px;bottom:68px}}
+</style>
+<button id="lang" type="button">한국어</button>
+<script>
+(()=>{
+/* Korean text. If you change your English text, change the matching line here too. */
+const KO={
+  "S.E.E.S. MEMBER STATUS":"S.E.E.S. 부원 정보",
+  "ABOUT ME":"자기소개",
+  "ARCANA: THE FOOL":"아르카나: 광대",
+  "NAME":"이름","ROLE":"역할","BASED IN":"거주지",
+  "Lazy student, best osu player ever":"게으른 학생, 역대 최고의 osu 플레이어",
+  "United States":"미국",
+  "INTRODUCTION":"소개",
+  "SOCIAL STATS":"인간 능력치",
+  "ACADEMICS":"학력","COURAGE":"용기","CHARM":"매력",
+  "S.E.E.S. COMMS":"S.E.E.S. 연락망",
+  "CONTACT":"연락처",
+  "Discord":"디스코드","Roblox":"로블록스","Steam":"스팀",
+  "Move":"이동","Intro":"인트로","ENTER":"입장",
+  "View Profile / Organize Stats":"프로필 보기 / 능력치 정리",
+  "Send a Message":"메시지 보내기",
+  "Play music":"음악 재생","Pause music":"일시 정지"
+};
+const BIO="현재 학생이자 음악가이고, 간호사(RN)로 의료계에 들어가는 것을 목표로 하고 있어요. 게임은 대부분 좋아하는데 주로 비주얼 노벨과 턴제 게임을 좋아해요. 하지만 리듬 게임이라면 당신을 완전히 박살 낼 거예요.\n\nDM 답장은 빨리 안 해요\nINTP 5W4 🇩🇪\n\n일이 어렵다고 불평하지 마세요. 대신 최선을 다해 성공해서, 너무 쉽다고 불평할 수 있게 되세요.";
+const MENU={"cmd-about":'자기<span class="cmd-red-accent">소</span>개',"cmd-contact":'연<span class="cmd-red-accent">락</span>처'};
+const btn=document.getElementById("lang"), seen=new Map(), menuEn={};
+let ko=false;
+function tr(s){
+  const t=s.trim();
+  if(t===ME.bio.trim()) return BIO;
+  if(KO[t]) return s.replace(t,KO[t]);
+  return s.replace("THE DARK HOUR","그림자 시간").replace(/^Views:/,"조회수:");
+}
+function apply(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let n;
+  while((n=w.nextNode())){
+    if(n.parentElement.closest("script,style,#lang,.p3r-cmd-item")) continue;
+    let r=seen.get(n);
+    if(!r || n.data!==r.out){ r={en:n.data}; seen.set(n,r); }
+    r.out=ko?tr(r.en):r.en;
+    if(n.data!==r.out) n.data=r.out;
+  }
+}
+for(const id in MENU) menuEn[id]=document.getElementById(id).innerHTML;
+btn.onclick=()=>{
+  ko=!ko;
+  for(const id in MENU) document.getElementById(id).innerHTML=ko?MENU[id]:menuEn[id];
+  btn.textContent=ko?"English":"한국어";
+  document.documentElement.lang=ko?"ko":"en";
+  apply();
+};
+new MutationObserver(()=>{ if(ko) apply(); }).observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
 </script>
 </body></html>
